@@ -19,6 +19,8 @@ Refreshed every Monday by a GitHub Action from a daily snapshot. See `stats.json
 | `boards.csv` | One row per board, sorted by open jobs |
 | `stats.json` | Totals and the snapshot timestamp |
 | `scripts/build.py` | Rebuilds both files from the public snapshot (standard library only) |
+| `salary_ranges.csv` / `.json` | Posted annual pay ranges by role family, region and seniority (see below) |
+| `scripts/salaries.py` | Builds the salary files from the same snapshot |
 
 ### `boards.csv` columns
 
@@ -33,6 +35,23 @@ Refreshed every Monday by a GitHub Action from a daily snapshot. See `stats.json
 | `top_department` | Most common department, where the ATS provides one (mostly Ashby boards) |
 | `board_url` | Public careers page |
 | `api_url` | Public job-board API endpoint, with no key needed |
+
+### `salary_ranges.csv` columns
+
+Built from every job in the snapshot with a structured **annual** pay range (about 42,000 on 13 Dec 2026). Roles are grouped by title keywords and regions are taken from the currency plus the location text. Only cells with at least 30 ranges are published. A summary is at [dougalpaw.com/data/salary-ranges-by-role](https://dougalpaw.com/data/salary-ranges-by-role/).
+
+| Column | Meaning |
+| --- | --- |
+| `role` | Role family (e.g. `Software engineer`, `Account executive`), or `All roles` |
+| `region` | `United States`, `Canada`, `United Kingdom` or `Eurozone / EU` |
+| `seniority` | `All`, or a level parsed from the title (`Junior / entry`, `Senior`, `Staff`…) |
+| `currency` | USD, CAD, GBP or EUR |
+| `n` | Number of posted ranges in the cell |
+| `p25_mid`, `median_mid`, `p75_mid` | Quartiles of range midpoints, rounded to the nearest 1,000 |
+| `median_min`, `median_max` | Median bottom and top of the posted ranges |
+| `median_spread_pct` | Median width of a range as a percentage of its midpoint |
+
+These are **posted ranges, not pay**. Sales ranges often include commission (OTE). The boards skew towards venture-backed tech companies.
 
 ## How it's built
 
