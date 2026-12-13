@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T05:22:23.979Z",
-  "boardsWithOpenJobs": 7010,
+  "generatedAt": "2026-12-13T05:23:59.082Z",
+  "boardsWithOpenJobs": 7146,
   "boardsByAts": {
-    "greenhouse": 3638,
-    "ashby": 3372
+    "greenhouse": 3781,
+    "ashby": 3365
   },
-  "openJobs": 213823,
-  "jobsWithPayRange": 61668,
-  "remoteJobs": 39628
+  "openJobs": 219359,
+  "jobsWithPayRange": 62318,
+  "remoteJobs": 40596
 }
