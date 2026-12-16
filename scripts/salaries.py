@@ -121,8 +121,11 @@ def main():
         f = io.StringIO((gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw).decode("utf-8"))
     by_role, by_sen = defaultdict(list), defaultdict(list)
     total = annual = 0
+    boards = set()
     for j in stream_jobs(f):
         total += 1
+        ats = (j.get("ats") or "").replace("lever-eu", "lever")
+        if ats: boards.add((ats, j.get("company")))
         lo, hi = j.get("salaryMin"), j.get("salaryMax")
         if j.get("salaryInterval") != "year" or not (lo or hi): continue
         lo, hi = lo or hi, hi or lo
@@ -145,7 +148,8 @@ def main():
     cols = ["role", "region", "seniority", "currency", "n", "p25_mid", "median_mid", "p75_mid", "median_min", "median_max", "median_spread_pct"]
     with open("salary_ranges.csv", "w", newline="", encoding="utf-8") as out:
         w = csv.DictWriter(out, fieldnames=cols); w.writeheader(); w.writerows(rows + sen)
-    meta = {"generatedAt": getattr(stream_jobs, "generated_at", ""), "jobsInSnapshot": total, "annualRangesUsed": annual, "minRangesPerCell": MIN_N}
+    meta = {"generatedAt": getattr(stream_jobs, "generated_at", ""), "jobsInSnapshot": total, "annualRangesUsed": annual, "minRangesPerCell": MIN_N,
+            "boards": len(boards), "sources": sorted({a for a, _ in boards})}
     json.dump({"meta": meta, "byRole": rows, "byRoleAndSeniority": sen}, open("salary_ranges.json", "w"), indent=1)
     print(json.dumps(meta))
 
