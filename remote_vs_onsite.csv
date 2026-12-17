@@ -1,0 +1,55 @@
+role,region,workplace,currency,n,p25_mid,median_mid,p75_mid,median_min,median_max,median_spread_pct
+All roles,United States,Remote,USD,8919,128000,170000,215000,150000,192000,22
+All roles,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,10151,160000,202000,252000,170000,230000,27
+All roles,United States,On-site/hybrid: elsewhere in the US,USD,8492,110000,156000,215000,127000,185000,32
+Engineering manager,United States,Remote,USD,117,205000,233000,260000,200000,265000,22
+Engineering manager,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,160,250000,285000,351000,240000,327000,25
+Engineering manager,United States,On-site/hybrid: elsewhere in the US,USD,41,197000,232000,280000,200000,265000,22
+Machine learning / AI engineer,United States,Remote,USD,187,190000,220000,268000,193000,252000,29
+Machine learning / AI engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,342,210000,255000,300000,200000,300000,39
+Machine learning / AI engineer,United States,On-site/hybrid: elsewhere in the US,USD,72,170000,194000,233000,150000,229000,39
+Data engineer,United States,Remote,USD,73,141000,172000,197000,150000,190000,22
+Data engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,107,186000,210000,235000,180000,240000,29
+Data engineer,United States,On-site/hybrid: elsewhere in the US,USD,54,133000,150000,165000,134000,170000,30
+Security engineer,United States,Remote,USD,145,166000,197000,229000,167000,220000,26
+Security engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,127,214000,250000,300000,200000,300000,29
+Security engineer,United States,On-site/hybrid: elsewhere in the US,USD,51,143000,177000,206000,135000,204000,49
+DevOps / SRE / infrastructure,United States,Remote,USD,127,163000,190000,220000,162000,219000,25
+DevOps / SRE / infrastructure,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,152,192000,225000,265000,190000,254000,33
+DevOps / SRE / infrastructure,United States,On-site/hybrid: elsewhere in the US,USD,114,135000,156000,180000,114000,200000,43
+Hardware / embedded engineer,United States,Remote,USD,36,142000,169000,210000,130000,196000,33
+Hardware / embedded engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,155,162000,200000,250000,160000,238000,30
+Hardware / embedded engineer,United States,On-site/hybrid: elsewhere in the US,USD,198,147000,170000,195000,140000,195000,28
+Software engineer,United States,Remote,USD,648,165000,196000,229000,167000,224000,28
+Software engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,1302,200000,238000,286000,190000,285000,35
+Software engineer,United States,On-site/hybrid: elsewhere in the US,USD,469,134000,164000,195000,134000,200000,32
+Product manager,United States,Remote,USD,426,159000,191000,227000,165000,219000,23
+Product manager,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,507,190000,222000,266000,186000,250000,26
+Product manager,United States,On-site/hybrid: elsewhere in the US,USD,173,155000,183000,202000,150000,204000,26
+Solutions / sales engineer,United States,Remote,USD,361,160000,188000,214000,160000,210000,25
+Solutions / sales engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,320,175000,201000,240000,170000,240000,31
+Solutions / sales engineer,United States,On-site/hybrid: elsewhere in the US,USD,87,146000,170000,199000,140000,203000,33
+Account executive,United States,Remote,USD,721,136000,171000,290000,152000,198000,21
+Account executive,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,477,168000,230000,300000,200000,260000,22
+Account executive,United States,On-site/hybrid: elsewhere in the US,USD,105,110000,151000,225000,122000,186000,18
+Sales development (SDR/BDR),United States,Remote,USD,42,63000,70000,97000,68000,78000,14
+Sales development (SDR/BDR),United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,143,88000,105000,140000,94000,120000,21
+Sales development (SDR/BDR),United States,On-site/hybrid: elsewhere in the US,USD,35,62000,75000,86000,60000,90000,18
+Account / customer success manager,United States,Remote,USD,324,105000,140000,190000,120000,170000,29
+Account / customer success manager,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,226,133000,164000,211000,145000,185000,22
+Account / customer success manager,United States,On-site/hybrid: elsewhere in the US,USD,70,88000,115000,149000,102000,127000,21
+Customer support,United States,Remote,USD,108,55000,79000,125000,68000,85000,30
+Customer support,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,51,103000,140000,168000,120000,150000,29
+Customer support,United States,On-site/hybrid: elsewhere in the US,USD,32,65000,91000,123000,80000,108000,17
+Marketing,United States,Remote,USD,496,132000,164000,202000,145000,180000,22
+Marketing,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,651,150000,178000,212000,150000,200000,25
+Marketing,United States,On-site/hybrid: elsewhere in the US,USD,145,98000,145000,195000,125000,160000,24
+Finance / accounting,United States,Remote,USD,244,115000,145000,179000,125000,167000,22
+Finance / accounting,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,334,148000,185000,235000,161000,209000,24
+Finance / accounting,United States,On-site/hybrid: elsewhere in the US,USD,263,83000,110000,148000,100000,126000,22
+Legal / compliance,United States,Remote,USD,189,133000,188000,236000,162000,210000,22
+Legal / compliance,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,231,178000,225000,270000,197000,250000,23
+Legal / compliance,United States,On-site/hybrid: elsewhere in the US,USD,178,60000,95000,160000,65000,107000,24
+Operations,United States,Remote,USD,226,113000,152000,190000,130000,170000,22
+Operations,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,401,140000,173000,215000,150000,200000,24
+Operations,United States,On-site/hybrid: elsewhere in the US,USD,189,104000,134000,167000,110000,150000,22

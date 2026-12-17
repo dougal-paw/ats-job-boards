@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-12-14T05:22:45.298Z",
-  "boardsWithOpenJobs": 7143,
+  "generatedAt": "2026-12-17T05:24:35.462Z",
+  "boardsWithOpenJobs": 8266,
   "boardsByAts": {
-    "greenhouse": 3778,
-    "ashby": 3365
+    "greenhouse": 3763,
+    "ashby": 3334,
+    "lever": 1098,
+    "lever-eu": 71
   },
-  "openJobs": 219347,
-  "jobsWithPayRange": 62305,
-  "remoteJobs": 40576
+  "openJobs": 274641,
+  "jobsWithPayRange": 78288,
+  "remoteJobs": 59047
 }

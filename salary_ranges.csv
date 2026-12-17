@@ -1,146 +1,156 @@
 role,region,seniority,currency,n,p25_mid,median_mid,p75_mid,median_min,median_max,median_spread_pct
-All roles,United States,All,USD,37996,132000,175000,222000,150000,200000,28
-Engineering manager,United States,All,USD,486,220000,255000,305000,219000,294000,27
-Machine learning / AI engineer,United States,All,USD,818,200000,239000,280000,200000,280000,33
-Data scientist,United States,All,USD,265,161000,202000,244000,175000,230000,24
-Data engineer,United States,All,USD,247,166000,196000,225000,165000,225000,29
-Data / business analyst,United States,All,USD,151,112000,135000,170000,110000,165000,26
-Security engineer,United States,All,USD,445,175000,212000,254000,180000,243000,28
-DevOps / SRE / infrastructure,United States,All,USD,526,165000,193000,225000,160000,228000,32
-Mobile engineer,United States,All,USD,63,184000,210000,256000,185000,240000,30
-Frontend engineer,United States,All,USD,157,180000,206000,240000,170000,250000,34
-Backend engineer,United States,All,USD,368,190000,211000,240000,180000,250000,31
-Hardware / embedded engineer,United States,All,USD,696,154000,182000,215000,150000,215000,29
-Software engineer,United States,All,USD,3450,184000,218000,258000,180000,252000,32
-Product designer,United States,All,USD,339,175000,200000,230000,170000,229000,26
-Product manager,United States,All,USD,1708,172000,200000,239000,174000,230000,27
-Solutions / sales engineer,United States,All,USD,1020,158000,188000,218000,160000,215000,30
-Account executive,United States,All,USD,1886,136000,171000,270000,150000,200000,22
-Sales development (SDR/BDR),United States,All,USD,291,67000,92000,120000,80000,100000,18
-Account / customer success manager,United States,All,USD,862,114000,146000,188000,120000,170000,26
-Customer support,United States,All,USD,228,80000,120000,151000,100000,138000,26
-Marketing,United States,All,USD,1815,135000,170000,205000,150000,195000,25
-Recruiter / talent,United States,All,USD,243,125000,155000,180000,130000,178000,26
-Finance / accounting,United States,All,USD,1142,122000,155000,199000,135000,180000,23
-Legal / compliance,United States,All,USD,856,160000,204000,250000,175000,227000,25
-Operations,United States,All,USD,1484,108000,151000,197000,130000,172000,22
-All roles,Canada,All,CAD,1456,113000,149000,185000,129000,168000,25
-Machine learning / AI engineer,Canada,All,CAD,30,150000,169000,204000,150000,188000,28
-Software engineer,Canada,All,CAD,282,145000,166000,199000,140000,192000,32
-Product manager,Canada,All,CAD,68,154000,174000,201000,154000,198000,25
-Solutions / sales engineer,Canada,All,CAD,35,145000,189000,219000,161000,220000,29
-Account executive,Canada,All,CAD,61,168000,201000,250000,188000,220000,22
-Account / customer success manager,Canada,All,CAD,42,97000,116000,178000,104000,130000,24
-Marketing,Canada,All,CAD,72,112000,134000,161000,116000,149000,22
-Finance / accounting,Canada,All,CAD,53,102000,130000,170000,120000,144000,22
-Operations,Canada,All,CAD,42,88000,123000,166000,105000,137000,22
-All roles,Eurozone / EU,All,EUR,1466,56000,75000,100000,64000,85000,26
-Machine learning / AI engineer,Eurozone / EU,All,EUR,32,70000,94000,100000,75000,108000,35
-DevOps / SRE / infrastructure,Eurozone / EU,All,EUR,53,56000,72000,92000,60000,85000,21
-Backend engineer,Eurozone / EU,All,EUR,39,58000,88000,94000,70000,95000,22
-Software engineer,Eurozone / EU,All,EUR,135,72000,86000,110000,70000,101000,37
-Product manager,Eurozone / EU,All,EUR,58,66000,83000,95000,67000,91000,23
-Solutions / sales engineer,Eurozone / EU,All,EUR,45,90000,110000,136000,100000,128000,34
-Account executive,Eurozone / EU,All,EUR,125,65000,99000,164000,82000,118000,22
-Sales development (SDR/BDR),Eurozone / EU,All,EUR,61,40000,46000,67000,40000,50000,18
-Account / customer success manager,Eurozone / EU,All,EUR,72,54000,69000,84000,60000,80000,28
-Marketing,Eurozone / EU,All,EUR,70,51000,58000,75000,50000,65000,25
-Recruiter / talent,Eurozone / EU,All,EUR,31,22000,60000,74000,44000,75000,33
-Finance / accounting,Eurozone / EU,All,EUR,37,38000,60000,112000,48000,65000,22
-All roles,United Kingdom,All,GBP,797,72000,102000,138000,85000,115000,24
-Software engineer,United Kingdom,All,GBP,79,88000,106000,154000,95000,125000,30
-Product manager,United Kingdom,All,GBP,30,76000,99000,124000,89000,110000,29
-Solutions / sales engineer,United Kingdom,All,GBP,34,96000,128000,180000,109000,149000,34
-Account executive,United Kingdom,All,GBP,56,90000,124000,189000,103000,150000,24
-Account / customer success manager,United Kingdom,All,GBP,45,62000,81000,107000,71000,95000,29
-Marketing,United Kingdom,All,GBP,32,64000,91000,131000,79000,100000,22
-Engineering manager,United States,Mid / unspecified,USD,393,218000,254000,317000,216000,295000,29
-Engineering manager,United States,Senior,USD,88,230000,256000,283000,229000,291000,22
-Machine learning / AI engineer,United States,Senior,USD,169,195000,218000,245000,195000,250000,28
-Machine learning / AI engineer,United States,Mid / unspecified,USD,426,195000,239000,287000,180000,290000,40
-Machine learning / AI engineer,United States,Staff,USD,153,237000,274000,288000,220000,305000,33
-Machine learning / AI engineer,United States,Principal / distinguished,USD,40,232000,285000,327000,240000,330000,31
-Data scientist,United States,Mid / unspecified,USD,103,146000,183000,241000,150000,214000,25
-Data scientist,United States,Senior,USD,84,168000,195000,225000,170000,213000,26
-Data scientist,United States,Staff,USD,57,210000,238000,270000,200000,280000,22
-Data engineer,United States,Mid / unspecified,USD,106,157000,182000,214000,150000,217000,30
-Data engineer,United States,Senior,USD,86,164000,190000,205000,162000,208000,27
-Data engineer,United States,Staff,USD,37,215000,234000,268000,200000,275000,26
-Data / business analyst,United States,Mid / unspecified,USD,70,98000,121000,144000,99000,136000,29
-Data / business analyst,United States,Senior,USD,64,125000,153000,178000,125000,175000,23
-Security engineer,United States,Senior,USD,135,180000,200000,222000,176000,228000,28
-Security engineer,United States,Mid / unspecified,USD,195,160000,203000,262000,175000,236000,29
-Security engineer,United States,Staff,USD,87,225000,244000,271000,204000,290000,32
-DevOps / SRE / infrastructure,United States,Mid / unspecified,USD,218,152000,175000,220000,142000,210000,38
-DevOps / SRE / infrastructure,United States,Senior,USD,168,170000,187000,213000,160000,225000,30
-DevOps / SRE / infrastructure,United States,Staff,USD,105,200000,225000,250000,189000,258000,31
-Mobile engineer,United States,Senior,USD,32,199000,208000,217000,188000,230000,26
-Frontend engineer,United States,Senior,USD,55,175000,192000,220000,160000,220000,33
-Frontend engineer,United States,Mid / unspecified,USD,52,168000,199000,242000,160000,232000,41
-Frontend engineer,United States,Staff,USD,41,210000,225000,261000,190000,260000,29
-Backend engineer,United States,Mid / unspecified,USD,108,175000,200000,235000,170000,227000,34
-Backend engineer,United States,Senior,USD,150,187000,204000,227000,180000,235000,29
-Backend engineer,United States,Staff,USD,98,210000,237000,272000,200000,268000,30
-Hardware / embedded engineer,United States,Mid / unspecified,USD,301,142000,170000,214000,139000,195000,29
-Hardware / embedded engineer,United States,Senior,USD,254,165000,183000,202000,148000,217000,29
-Hardware / embedded engineer,United States,Staff,USD,69,190000,213000,230000,180000,243000,28
-Hardware / embedded engineer,United States,Principal / distinguished,USD,34,203000,214000,251000,178000,250000,27
-Software engineer,United States,Junior / entry,USD,49,106000,135000,156000,110000,160000,32
-Software engineer,United States,Mid / unspecified,USD,1234,158000,195000,250000,160000,230000,36
-Software engineer,United States,Senior,USD,1069,183000,203000,222000,178000,234000,28
-Software engineer,United States,Lead,USD,47,176000,206000,240000,165000,238000,31
-Software engineer,United States,Staff,USD,903,223000,255000,288000,208000,300000,33
-Software engineer,United States,Principal / distinguished,USD,142,220000,278000,322000,232000,319000,29
-Product designer,United States,Senior,USD,109,168000,185000,205000,166000,210000,22
-Product designer,United States,Mid / unspecified,USD,100,165000,200000,236000,165000,241000,29
-Product designer,United States,Lead,USD,36,178000,201000,235000,180000,230000,28
-Product designer,United States,Staff,USD,83,198000,220000,235000,190000,250000,27
-Product manager,United States,Senior,USD,507,171000,193000,211000,165000,220000,28
-Product manager,United States,Mid / unspecified,USD,809,160000,200000,248000,170000,228000,27
-Product manager,United States,Lead,USD,72,189000,216000,242000,190000,240000,26
-Product manager,United States,Staff,USD,209,208000,224000,257000,194000,255000,28
-Product manager,United States,Principal / distinguished,USD,101,210000,230000,265000,200000,264000,27
-Solutions / sales engineer,United States,Mid / unspecified,USD,676,152000,185000,214000,155000,210000,30
-Solutions / sales engineer,United States,Senior,USD,248,166000,188000,216000,160000,217000,29
-Solutions / sales engineer,United States,Staff,USD,34,219000,237000,265000,208000,264000,24
-Account executive,United States,Senior,USD,183,120000,161000,225000,144000,180000,18
-Account executive,United States,Mid / unspecified,USD,1681,140000,171000,275000,150000,200000,23
-Sales development (SDR/BDR),United States,Mid / unspecified,USD,266,68000,95000,120000,80000,103000,18
-Account / customer success manager,United States,Mid / unspecified,USD,624,108000,135000,180000,120000,160000,25
-Account / customer success manager,United States,Senior,USD,206,130000,166000,190000,135000,200000,40
-Customer support,United States,Mid / unspecified,USD,168,80000,120000,149000,100000,136000,26
-Marketing,United States,Junior / entry,USD,73,95000,115000,143000,100000,130000,24
-Marketing,United States,Senior,USD,471,140000,166000,194000,145000,185000,24
-Marketing,United States,Mid / unspecified,USD,1002,130000,168000,212000,145000,192000,25
-Marketing,United States,Lead,USD,219,170000,190000,214000,160000,220000,27
-Recruiter / talent,United States,Mid / unspecified,USD,137,114000,145000,178000,120000,170000,25
-Recruiter / talent,United States,Senior,USD,87,138000,158000,182000,135000,180000,27
-Finance / accounting,United States,Junior / entry,USD,37,100000,135000,186000,120000,150000,23
-Finance / accounting,United States,Senior,USD,364,110000,140000,174000,120000,155000,24
-Finance / accounting,United States,Mid / unspecified,USD,641,135000,165000,215000,141000,185000,22
-Finance / accounting,United States,Lead,USD,63,166000,186000,222000,162000,220000,28
-Legal / compliance,United States,Lead,USD,43,149000,188000,257000,160000,225000,31
-Legal / compliance,United States,Junior / entry,USD,114,144000,189000,238000,165000,215000,28
-Legal / compliance,United States,Mid / unspecified,USD,487,156000,205000,250000,175000,230000,25
-Legal / compliance,United States,Senior,USD,201,175000,208000,250000,185000,238000,23
-Operations,United States,Junior / entry,USD,91,88000,112000,136000,100000,126000,26
-Operations,United States,Mid / unspecified,USD,941,89000,142000,192000,120000,160000,22
-Operations,United States,Senior,USD,235,139000,161000,196000,140000,180000,24
-Operations,United States,Lead,USD,135,150000,175000,212000,150000,200000,26
-Operations,United States,Staff,USD,73,168000,199000,237000,160000,220000,26
-Software engineer,Canada,Mid / unspecified,CAD,55,120000,139000,165000,115000,160000,29
-Software engineer,Canada,Senior,CAD,142,146000,166000,179000,140000,191000,31
-Software engineer,Canada,Staff,CAD,61,185000,196000,275000,170000,227000,32
-Account executive,Canada,Mid / unspecified,CAD,44,170000,197000,250000,173000,229000,22
-Account / customer success manager,Canada,Mid / unspecified,CAD,34,97000,124000,185000,111000,137000,22
-Marketing,Canada,Mid / unspecified,CAD,48,101000,132000,175000,114000,148000,22
-DevOps / SRE / infrastructure,Eurozone / EU,Mid / unspecified,EUR,34,56000,62000,70000,55000,68000,21
-Software engineer,Eurozone / EU,Mid / unspecified,EUR,34,68000,79000,125000,64000,96000,41
-Software engineer,Eurozone / EU,Senior,EUR,59,69000,80000,91000,67000,94000,29
-Account executive,Eurozone / EU,Mid / unspecified,EUR,118,65000,95000,169000,79000,114000,22
-Sales development (SDR/BDR),Eurozone / EU,Mid / unspecified,EUR,56,40000,45000,67000,40000,50000,18
-Account / customer success manager,Eurozone / EU,Mid / unspecified,EUR,54,55000,67000,80000,60000,80000,27
-Marketing,Eurozone / EU,Mid / unspecified,EUR,48,51000,53000,70000,45000,60000,26
-Software engineer,United Kingdom,Mid / unspecified,GBP,42,85000,107000,231000,90000,125000,36
-Account executive,United Kingdom,Mid / unspecified,GBP,52,98000,124000,183000,103000,150000,24
-Account / customer success manager,United Kingdom,Mid / unspecified,GBP,37,62000,81000,115000,67000,95000,29
+All roles,United States,All,USD,45757,126000,172000,222000,147000,200000,28
+Engineering manager,United States,All,USD,512,215000,250000,300000,216000,285000,26
+Machine learning / AI engineer,United States,All,USD,902,198000,238000,278000,196000,280000,33
+Data scientist,United States,All,USD,284,159000,197000,241000,171000,225000,25
+Data engineer,United States,All,USD,299,152000,185000,218000,156000,210000,29
+Data / business analyst,United States,All,USD,172,107000,130000,162000,106000,152000,29
+Security engineer,United States,All,USD,489,172000,210000,251000,180000,240000,28
+DevOps / SRE / infrastructure,United States,All,USD,594,157000,190000,224000,156000,220000,32
+Mobile engineer,United States,All,USD,64,180000,206000,255000,185000,236000,29
+Frontend engineer,United States,All,USD,170,178000,200000,236000,170000,240000,33
+Backend engineer,United States,All,USD,380,188000,210000,240000,180000,245000,30
+Hardware / embedded engineer,United States,All,USD,838,152000,178000,213000,148000,210000,29
+Software engineer,United States,All,USD,3803,176000,212000,255000,175000,250000,31
+Product designer,United States,All,USD,365,172000,200000,225000,170000,225000,27
+Product manager,United States,All,USD,1881,170000,196000,234000,170000,225000,27
+Solutions / sales engineer,United States,All,USD,1076,158000,188000,218000,160000,215000,29
+Account executive,United States,All,USD,2024,136000,170000,265000,150000,200000,22
+Sales development (SDR/BDR),United States,All,USD,315,68000,90000,120000,80000,100000,18
+Account / customer success manager,United States,All,USD,928,110000,138000,185000,115000,165000,28
+Customer support,United States,All,USD,291,65000,106000,144000,90000,120000,27
+Marketing,United States,All,USD,1960,133000,170000,205000,147000,190000,25
+Recruiter / talent,United States,All,USD,263,122000,150000,180000,127000,175000,26
+Finance / accounting,United States,All,USD,1371,112000,150000,190000,130000,170000,23
+Legal / compliance,United States,All,USD,1051,125000,188000,244000,160000,210000,24
+Operations,United States,All,USD,1641,105000,150000,192000,126000,170000,22
+All roles,Canada,All,CAD,1736,105000,140000,178000,122000,160000,25
+Machine learning / AI engineer,Canada,All,CAD,34,150000,169000,213000,150000,188000,28
+DevOps / SRE / infrastructure,Canada,All,CAD,37,136000,150000,168000,128000,170000,30
+Backend engineer,Canada,All,CAD,33,135000,150000,202000,131000,170000,25
+Software engineer,Canada,All,CAD,292,142000,166000,195000,140000,191000,32
+Product manager,Canada,All,CAD,80,134000,167000,185000,141000,189000,25
+Solutions / sales engineer,Canada,All,CAD,44,141000,170000,231000,154000,188000,28
+Account executive,Canada,All,CAD,73,145000,200000,250000,176000,224000,22
+Account / customer success manager,Canada,All,CAD,47,95000,108000,142000,100000,121000,24
+Customer support,Canada,All,CAD,31,61000,68000,109000,65000,72000,13
+Marketing,Canada,All,CAD,77,102000,128000,155000,113000,145000,22
+Finance / accounting,Canada,All,CAD,69,85000,119000,153000,102000,130000,22
+Legal / compliance,Canada,All,CAD,30,106000,140000,181000,124000,159000,25
+Operations,Canada,All,CAD,40,76000,119000,161000,97000,136000,22
+All roles,Eurozone / EU,All,EUR,1538,55000,72000,98000,62000,85000,29
+Machine learning / AI engineer,Eurozone / EU,All,EUR,35,70000,86000,100000,70000,100000,43
+DevOps / SRE / infrastructure,Eurozone / EU,All,EUR,40,72000,88000,103000,74000,95000,31
+Software engineer,Eurozone / EU,All,EUR,145,67000,80000,95000,66000,91000,32
+Product manager,Eurozone / EU,All,EUR,64,66000,78000,89000,65000,87000,23
+Solutions / sales engineer,Eurozone / EU,All,EUR,48,88000,109000,134000,91000,127000,34
+Account executive,Eurozone / EU,All,EUR,121,64000,95000,166000,76000,110000,22
+Sales development (SDR/BDR),Eurozone / EU,All,EUR,62,40000,48000,67000,42000,54000,18
+Account / customer success manager,Eurozone / EU,All,EUR,75,52000,67000,83000,60000,80000,29
+Marketing,Eurozone / EU,All,EUR,70,54000,64000,80000,56000,73000,26
+Finance / accounting,Eurozone / EU,All,EUR,30,47000,69000,97000,56000,81000,23
+Operations,Eurozone / EU,All,EUR,37,60000,75000,90000,65000,80000,24
+All roles,United Kingdom,All,GBP,1080,62000,82000,119000,75000,90000,19
+Software engineer,United Kingdom,All,GBP,77,88000,104000,150000,85000,120000,32
+Product manager,United Kingdom,All,GBP,30,76000,95000,105000,82000,106000,27
+Solutions / sales engineer,United Kingdom,All,GBP,37,87000,111000,160000,100000,140000,33
+Account executive,United Kingdom,All,GBP,58,92000,125000,195000,110000,145000,24
+Account / customer success manager,United Kingdom,All,GBP,46,63000,88000,114000,75000,95000,29
+Marketing,United Kingdom,All,GBP,32,64000,88000,126000,79000,100000,21
+Operations,United Kingdom,All,GBP,33,60000,78000,101000,68000,90000,20
+Engineering manager,United States,Mid / unspecified,USD,415,213000,250000,305000,212000,285000,27
+Engineering manager,United States,Senior,USD,91,228000,255000,283000,228000,281000,22
+Machine learning / AI engineer,United States,Senior,USD,188,195000,215000,244000,190000,247000,28
+Machine learning / AI engineer,United States,Mid / unspecified,USD,461,192000,238000,280000,180000,286000,40
+Machine learning / AI engineer,United States,Staff,USD,171,237000,274000,290000,220000,309000,33
+Machine learning / AI engineer,United States,Principal / distinguished,USD,46,220000,275000,335000,239000,311000,32
+Data scientist,United States,Mid / unspecified,USD,120,145000,183000,239000,153000,213000,25
+Data scientist,United States,Senior,USD,85,165000,194000,220000,170000,212000,25
+Data scientist,United States,Staff,USD,55,210000,236000,265000,200000,270000,22
+Data engineer,United States,Mid / unspecified,USD,140,141000,170000,205000,146000,196000,30
+Data engineer,United States,Senior,USD,94,161000,180000,205000,158000,204000,26
+Data engineer,United States,Staff,USD,37,210000,230000,250000,197000,271000,26
+Data / business analyst,United States,Mid / unspecified,USD,88,90000,115000,135000,90000,130000,32
+Data / business analyst,United States,Senior,USD,68,121000,150000,172000,124000,169000,23
+Security engineer,United States,Senior,USD,156,177000,199000,222000,175000,220000,27
+Security engineer,United States,Mid / unspecified,USD,209,157000,200000,262000,170000,225000,28
+Security engineer,United States,Staff,USD,96,221000,245000,269000,206000,289000,31
+DevOps / SRE / infrastructure,United States,Mid / unspecified,USD,254,144000,170000,209000,140000,203000,34
+DevOps / SRE / infrastructure,United States,Senior,USD,190,168000,186000,213000,160000,225000,30
+DevOps / SRE / infrastructure,United States,Staff,USD,109,195000,220000,250000,189000,253000,31
+Mobile engineer,United States,Senior,USD,33,195000,205000,213000,180000,225000,24
+Frontend engineer,United States,Senior,USD,64,175000,190000,211000,160000,220000,32
+Frontend engineer,United States,Mid / unspecified,USD,57,153000,198000,235000,160000,230000,37
+Frontend engineer,United States,Staff,USD,39,210000,222000,250000,185000,256000,28
+Backend engineer,United States,Mid / unspecified,USD,117,170000,200000,235000,168000,225000,32
+Backend engineer,United States,Senior,USD,151,187000,204000,227000,180000,235000,29
+Backend engineer,United States,Staff,USD,98,210000,238000,275000,200000,270000,31
+Hardware / embedded engineer,United States,Mid / unspecified,USD,375,140000,165000,208000,135000,191000,29
+Hardware / embedded engineer,United States,Senior,USD,295,163000,180000,202000,148000,210000,29
+Hardware / embedded engineer,United States,Principal / distinguished,USD,43,199000,212000,252000,175000,250000,28
+Hardware / embedded engineer,United States,Staff,USD,81,192000,213000,240000,183000,243000,28
+Software engineer,United States,Junior / entry,USD,55,99000,133000,156000,110000,150000,29
+Software engineer,United States,Mid / unspecified,USD,1431,152000,193000,240000,150000,222000,35
+Software engineer,United States,Lead,USD,55,168000,197000,240000,165000,224000,26
+Software engineer,United States,Senior,USD,1184,180000,202000,224000,175000,230000,28
+Software engineer,United States,Staff,USD,918,222000,255000,288000,208000,300000,33
+Software engineer,United States,Principal / distinguished,USD,154,217000,269000,327000,225000,306000,28
+Product designer,United States,Senior,USD,133,162000,185000,204000,165000,210000,25
+Product designer,United States,Mid / unspecified,USD,99,164000,200000,230000,160000,230000,29
+Product designer,United States,Lead,USD,35,178000,200000,230000,180000,224000,28
+Product designer,United States,Staff,USD,85,199000,220000,235000,190000,250000,26
+Product manager,United States,Senior,USD,552,170000,192000,208000,165000,216000,28
+Product manager,United States,Mid / unspecified,USD,902,155000,194000,240000,163000,220000,27
+Product manager,United States,Lead,USD,87,189000,210000,232000,180000,232000,22
+Product manager,United States,Staff,USD,228,208000,225000,254000,193000,258000,28
+Product manager,United States,Principal / distinguished,USD,102,209000,230000,264000,200000,261000,27
+Solutions / sales engineer,United States,Mid / unspecified,USD,704,152000,185000,214000,151000,210000,30
+Solutions / sales engineer,United States,Senior,USD,270,170000,192000,226000,170000,218000,28
+Solutions / sales engineer,United States,Staff,USD,34,207000,237000,262000,208000,262000,23
+Account executive,United States,Senior,USD,194,130000,162000,215000,146000,181000,18
+Account executive,United States,Mid / unspecified,USD,1809,138000,170000,270000,150000,200000,22
+Sales development (SDR/BDR),United States,Mid / unspecified,USD,288,68000,92000,120000,80000,100000,18
+Account / customer success manager,United States,Mid / unspecified,USD,677,102000,135000,175000,110000,158000,26
+Account / customer success manager,United States,Senior,USD,217,130000,166000,190000,135000,190000,35
+Customer support,United States,Mid / unspecified,USD,220,65000,100000,140000,85000,115000,28
+Customer support,United States,Senior,USD,34,108000,132000,157000,113000,150000,21
+Marketing,United States,Junior / entry,USD,76,94000,115000,143000,100000,130000,24
+Marketing,United States,Mid / unspecified,USD,1109,128000,165000,209000,143000,185000,24
+Marketing,United States,Senior,USD,493,142000,166000,195000,145000,185000,24
+Marketing,United States,Lead,USD,228,165000,190000,214000,160000,216000,27
+Marketing,United States,Staff,USD,33,192000,214000,230000,181000,249000,24
+Recruiter / talent,United States,Mid / unspecified,USD,152,107000,142000,175000,120000,160000,25
+Recruiter / talent,United States,Senior,USD,90,138000,159000,184000,138000,184000,27
+Finance / accounting,United States,Staff,USD,47,68000,75000,92000,70000,80000,19
+Finance / accounting,United States,Senior,USD,428,107000,135000,170000,116000,154000,24
+Finance / accounting,United States,Junior / entry,USD,43,94000,135000,180000,111000,150000,22
+Finance / accounting,United States,Mid / unspecified,USD,784,124000,158000,208000,140000,180000,22
+Finance / accounting,United States,Lead,USD,62,160000,182000,219000,155000,208000,28
+Legal / compliance,United States,Mid / unspecified,USD,631,115000,185000,244000,150000,210000,23
+Legal / compliance,United States,Lead,USD,42,140000,186000,248000,155000,212000,32
+Legal / compliance,United States,Junior / entry,USD,114,142000,189000,232000,165000,215000,30
+Legal / compliance,United States,Senior,USD,251,153000,195000,244000,170000,220000,24
+Operations,United States,Junior / entry,USD,97,89000,113000,138000,100000,130000,26
+Operations,United States,Mid / unspecified,USD,1033,90000,137000,185000,120000,158000,22
+Operations,United States,Senior,USD,256,136000,163000,200000,140000,180000,23
+Operations,United States,Lead,USD,166,140000,170000,209000,149000,196000,26
+Operations,United States,Staff,USD,78,161000,191000,232000,159000,220000,27
+Software engineer,Canada,Mid / unspecified,CAD,60,107000,136000,150000,114000,153000,29
+Software engineer,Canada,Senior,CAD,148,145000,166000,174000,140000,189000,31
+Software engineer,Canada,Staff,CAD,61,188000,208000,279000,180000,232000,32
+Product manager,Canada,Mid / unspecified,CAD,30,126000,155000,221000,140000,172000,22
+Solutions / sales engineer,Canada,Mid / unspecified,CAD,36,141000,190000,243000,156000,222000,29
+Account executive,Canada,Mid / unspecified,CAD,51,142000,188000,250000,168000,216000,22
+Account / customer success manager,Canada,Mid / unspecified,CAD,37,95000,107000,150000,97000,120000,22
+Marketing,Canada,Mid / unspecified,CAD,53,90000,122000,160000,110000,135000,22
+Finance / accounting,Canada,Mid / unspecified,CAD,41,83000,120000,158000,106000,130000,22
+Software engineer,Eurozone / EU,Mid / unspecified,EUR,50,49000,70000,95000,55000,82000,40
+Software engineer,Eurozone / EU,Senior,EUR,61,70000,80000,86000,67000,91000,29
+Product manager,Eurozone / EU,Mid / unspecified,EUR,30,63000,69000,80000,60000,76000,23
+Account executive,Eurozone / EU,Mid / unspecified,EUR,116,63000,95000,171000,77000,112000,22
+Sales development (SDR/BDR),Eurozone / EU,Mid / unspecified,EUR,57,40000,50000,67000,42000,57000,18
+Account / customer success manager,Eurozone / EU,Mid / unspecified,EUR,58,48000,66000,80000,54000,80000,27
+Marketing,Eurozone / EU,Mid / unspecified,EUR,44,52000,60000,75000,50000,70000,27
+Software engineer,United Kingdom,Mid / unspecified,GBP,44,87000,105000,197000,84000,125000,36
+Account executive,United Kingdom,Mid / unspecified,GBP,52,98000,125000,189000,110000,145000,22
+Account / customer success manager,United Kingdom,Mid / unspecified,GBP,36,61000,86000,129000,75000,98000,29
