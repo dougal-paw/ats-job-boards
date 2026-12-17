@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
-"""Rebuild boards.csv and stats.json from the public daily snapshot of Greenhouse and Ashby job boards."""
-import csv, gzip, json, urllib.request
+"""Rebuild boards.csv and stats.json from the public daily snapshot of Greenhouse, Ashby and Lever job boards."""
+import csv, gzip, io, json, os, sys, urllib.request
 from collections import Counter, defaultdict
 
 SNAPSHOT = "https://api.apify.com/v2/key-value-stores/GxLS8eNmlAeCnf1mK/records/SNAPSHOT"
-BOARD = {"greenhouse": "https://job-boards.greenhouse.io/{}", "ashby": "https://jobs.ashbyhq.com/{}"}
-API = {"greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs", "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}"}
+BOARD = {"greenhouse": "https://job-boards.greenhouse.io/{}", "ashby": "https://jobs.ashbyhq.com/{}",
+         "lever": "https://jobs.lever.co/{}", "lever-eu": "https://jobs.eu.lever.co/{}"}
+API = {"greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs", "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}",
+       "lever": "https://api.lever.co/v0/postings/{}?mode=json", "lever-eu": "https://api.eu.lever.co/v0/postings/{}?mode=json"}
 
-raw = urllib.request.urlopen(urllib.request.Request(SNAPSHOT, headers={"User-Agent": "ats-job-boards-dataset"}), timeout=300).read()
-snap = json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
+# Stream-parse the snapshot (it is ~100 MB+ unzipped) with the shared reader in salaries.py.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from salaries import stream_jobs
+if len(sys.argv) > 1:
+    src = open(sys.argv[1], encoding="utf-8")
+else:
+    raw = urllib.request.urlopen(urllib.request.Request(SNAPSHOT, headers={"User-Agent": "ats-job-boards-dataset"}), timeout=300).read()
+    src = io.StringIO((gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw).decode("utf-8")); del raw
+snap = {"jobs": stream_jobs(src)}
 
 boards = defaultdict(lambda: {"name": "", "jobs": 0, "remote": 0, "pay": 0, "depts": Counter()})
 for j in snap["jobs"]:
@@ -31,7 +40,7 @@ with open("boards.csv", "w", newline="", encoding="utf-8") as f:
 
 per_ats = Counter(a for (a, _) in boards)
 stats = {
-    "generatedAt": snap["generatedAt"],
+    "generatedAt": getattr(stream_jobs, "generated_at", ""),
     "boardsWithOpenJobs": len(boards),
     "boardsByAts": dict(per_ats),
     "openJobs": sum(b["jobs"] for b in boards.values()),

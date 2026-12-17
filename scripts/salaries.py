@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Posted annual salary ranges by role family and region, from the public daily snapshot
-of Greenhouse and Ashby job boards. Writes salary_ranges.csv and salary_ranges.json.
+of Greenhouse, Ashby and Lever job boards. Writes salary_ranges.csv, salary_ranges.json and
+remote_vs_onsite.csv (US only: remote vs on-site/hybrid in the big tech hubs vs elsewhere).
 Usage: python scripts/salaries.py [local_snapshot.json]  (downloads the snapshot if no path given)"""
 import csv, gzip, io, json, re, statistics, sys, urllib.request
 from collections import defaultdict
@@ -100,12 +101,22 @@ def q(vals, p):
     vals = sorted(vals); k = (len(vals) - 1) * p; f = int(k); c = min(f + 1, len(vals) - 1)
     return vals[f] + (vals[c] - vals[f]) * (k - f)
 
-def summarise(cells):
+HUB = re.compile(r"san francisco|\bsf\b|bay area|palo alto|mountain view|menlo park|san jose|sunnyvale|redwood city|oakland|new york|\bnyc\b|brooklyn|seattle|bellevue|redmond", re.I)
+WORKPLACES = ["Remote", "On-site/hybrid: SF Bay Area, New York, Seattle", "On-site/hybrid: elsewhere in the US"]
+
+def workplace_of(job):
+    """US jobs only. None when the ATS gives no workplace type (those are left out of the split)."""
+    w = job.get("workplaceType")
+    if w == "remote": return WORKPLACES[0]
+    if w in ("onsite", "hybrid"): return WORKPLACES[1] if HUB.search(" | ".join(job.get("locations") or [])) else WORKPLACES[2]
+    return None
+
+def summarise(cells, names=("role", "region", "seniority")):
     out = []
     for key, rs in cells.items():
         if len(rs) < MIN_N: continue
         mids = [(a + b) / 2 for a, b in rs]
-        out.append(dict(zip(("role", "region", "seniority"), key)) | {
+        out.append(dict(zip(names, key)) | {
             "currency": CURRENCY[key[1]], "n": len(rs),
             "p25_mid": int(round(q(mids, .25), -3)), "median_mid": int(round(statistics.median(mids), -3)), "p75_mid": int(round(q(mids, .75), -3)),
             "median_min": int(round(statistics.median(a for a, _ in rs), -3)), "median_max": int(round(statistics.median(b for _, b in rs), -3)),
@@ -119,7 +130,7 @@ def main():
     else:
         raw = urllib.request.urlopen(urllib.request.Request(SNAPSHOT, headers={"User-Agent": "ats-job-boards-dataset"}), timeout=300).read()
         f = io.StringIO((gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw).decode("utf-8"))
-    by_role, by_sen = defaultdict(list), defaultdict(list)
+    by_role, by_sen, by_wp = defaultdict(list), defaultdict(list), defaultdict(list)
     total = annual = 0
     boards = set()
     for j in stream_jobs(f):
@@ -137,6 +148,10 @@ def main():
         annual += 1
         r = role_of(j.get("title") or "")
         by_role[(r or "All roles", reg, "All")].append((lo, hi))
+        wp = workplace_of(j) if reg == "United States" else None
+        if wp:
+            by_wp[("All roles", reg, wp)].append((lo, hi))
+            if r: by_wp[(r, reg, wp)].append((lo, hi))
         if r:
             by_role[("All roles", reg, "All")].append((lo, hi))
             by_sen[(r, reg, seniority_of(j["title"]))].append((lo, hi))
@@ -145,12 +160,20 @@ def main():
     order = {n: i for i, (n, _) in enumerate(ROLES)}
     rows.sort(key=lambda r: (r["region"] != "United States", r["region"], order.get(r["role"], -1)))
     sen.sort(key=lambda r: (r["region"] != "United States", r["region"], order.get(r["role"], -1), r["median_mid"]))
+    wpr = summarise(by_wp, ("role", "region", "workplace"))
+    wpr.sort(key=lambda r: (order.get(r["role"], -1), WORKPLACES.index(r["workplace"])))
+    # Only publish roles that have all three workplace cells, so comparisons are like for like.
+    full = {ro for ro in {r["role"] for r in wpr} if sum(r["role"] == ro for r in wpr) == len(WORKPLACES)}
+    wpr = [r for r in wpr if r["role"] in full]
+    wcols = ["role", "region", "workplace", "currency", "n", "p25_mid", "median_mid", "p75_mid", "median_min", "median_max", "median_spread_pct"]
+    with open("remote_vs_onsite.csv", "w", newline="", encoding="utf-8") as out:
+        w = csv.DictWriter(out, fieldnames=wcols); w.writeheader(); w.writerows(wpr)
     cols = ["role", "region", "seniority", "currency", "n", "p25_mid", "median_mid", "p75_mid", "median_min", "median_max", "median_spread_pct"]
     with open("salary_ranges.csv", "w", newline="", encoding="utf-8") as out:
         w = csv.DictWriter(out, fieldnames=cols); w.writeheader(); w.writerows(rows + sen)
     meta = {"generatedAt": getattr(stream_jobs, "generated_at", ""), "jobsInSnapshot": total, "annualRangesUsed": annual, "minRangesPerCell": MIN_N,
             "boards": len(boards), "sources": sorted({a for a, _ in boards})}
-    json.dump({"meta": meta, "byRole": rows, "byRoleAndSeniority": sen}, open("salary_ranges.json", "w"), indent=1)
+    json.dump({"meta": meta, "byRole": rows, "byRoleAndSeniority": sen, "byWorkplaceUS": wpr}, open("salary_ranges.json", "w"), indent=1)
     print(json.dumps(meta))
 
 if __name__ == "__main__":

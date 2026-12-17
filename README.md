@@ -1,6 +1,6 @@
-# ATS job boards: 7,000 companies hiring on Greenhouse and Ashby
+# ATS job boards: 8,000+ companies hiring on Greenhouse, Ashby and Lever
 
-An open list of **7,010 public company job boards** on Greenhouse (3,638) and Ashby (3,372). Each board had at least one open job when it was last checked, and the list covers **213,823 open roles** in total.
+An open list of **8,266 public company job boards** on Greenhouse (3,763), Ashby (3,334) and Lever (1,169, including 71 on Lever's EU host). Each board had at least one open job when it was last checked, and the list covers **274,641 open roles** in total (17 December 2026).
 
 Each row tells you which ATS a company uses, its board slug, how many jobs are open, how many are remote, how many show a pay range, and the direct URL of its public job-board API.
 
@@ -8,7 +8,7 @@ It's handy if you're:
 
 - building a job board, job alert or aggregator and need a seed list of real boards;
 - researching hiring (who is hiring, how much, remote share, pay transparency);
-- working in sales or recruiting tech and want to know which companies use Greenhouse or Ashby.
+- working in sales or recruiting tech and want to know which companies use Greenhouse, Ashby or Lever.
 
 Refreshed every Monday by a GitHub Action from a daily snapshot. See `stats.json` for the snapshot date.
 
@@ -20,15 +20,16 @@ Refreshed every Monday by a GitHub Action from a daily snapshot. See `stats.json
 | `stats.json` | Totals and the snapshot timestamp |
 | `scripts/build.py` | Rebuilds both files from the public snapshot (standard library only) |
 | `salary_ranges.csv` / `.json` | Posted annual pay ranges by role family, region and seniority (see below) |
+| `remote_vs_onsite.csv` | US posted pay for remote vs on-site/hybrid roles, by role family (see below) |
 | `scripts/salaries.py` | Builds the salary files from the same snapshot |
 
 ### `boards.csv` columns
 
 | Column | Meaning |
 | --- | --- |
-| `ats` | `greenhouse` or `ashby` |
+| `ats` | `greenhouse`, `ashby`, `lever` or `lever-eu` (Lever's EU host) |
 | `slug` | Board token used in the board and API URLs |
-| `company_name` | Name as published on the board |
+| `company_name` | Name as published on the board (empty for Lever, whose API doesn't publish one) |
 | `open_jobs` | Open postings on the board |
 | `remote_jobs` | Postings marked remote by the ATS, or with "remote" in a location |
 | `jobs_with_pay_range` | Postings with a structured pay range in the ATS data |
@@ -53,15 +54,19 @@ Built from every job in the snapshot with a structured **annual** pay range (abo
 
 These are **posted ranges, not pay**. Sales ranges often include commission (OTE). The boards skew towards venture-backed tech companies.
 
+### `remote_vs_onsite.csv` columns
+
+US jobs only, using the ATS's own workplace type (jobs without one are left out). Each role family is split three ways: **Remote**, **On-site/hybrid: SF Bay Area, New York, Seattle**, and **On-site/hybrid: elsewhere in the US**. A role is published only if all three cells have at least 30 ranges. Columns match `salary_ranges.csv`, with `workplace` in place of `seniority`. A summary is at [dougalpaw.com/data/remote-vs-onsite-pay](https://dougalpaw.com/data/remote-vs-onsite-pay/).
+
 ## How it's built
 
-1. Candidate board URLs are taken from [Common Crawl](https://commoncrawl.org/) URL indexes for `job-boards.greenhouse.io`, `boards.greenhouse.io` and `jobs.ashbyhq.com`.
+1. Candidate board URLs are taken from [Common Crawl](https://commoncrawl.org/) URL indexes for `job-boards.greenhouse.io`, `boards.greenhouse.io` and `jobs.ashbyhq.com`. Lever boards (`jobs.lever.co`, `jobs.eu.lever.co`) are found from links in public GitHub code and job-listing repos, since Common Crawl doesn't crawl Lever.
 2. Every candidate is checked against the official public job-board API, and only boards that answer are kept.
-3. A daily job fetches every board and stores a metadata snapshot (titles, departments, locations, pay ranges, dates; no job descriptions). This repo summarises that snapshot per board.
+3. A daily job fetches every Greenhouse and Ashby board (Lever weekly, at one request per second as Lever's API asks) and stores a metadata snapshot (titles, departments, locations, pay ranges, dates; no job descriptions). This repo summarises that snapshot per board.
 
 ## Limits
 
-- This is not every company on Greenhouse or Ashby, only the boards found in public crawl data. Boards with no open jobs are left out.
+- This is not every company on these platforms, only the boards found in public data. Boards with no open jobs are left out.
 - Counts are a point-in-time snapshot. Companies open and close roles daily.
 - `remote_jobs` depends on how each company labels its roles.
 - Company names and job data belong to the companies that publish them. This list only points to their public boards.
