@@ -30,6 +30,14 @@ for j in snap["jobs"]:
     if j.get("department"):
         b["depts"][j["department"]] += 1
 
+# Ashby's posting API has no company name; names/ashby.json maps slug -> the public board page <title>
+# (jobs.ashbyhq.com/<slug>, allowed by robots.txt), refreshed occasionally by scripts/ashby_names.py.
+names_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "names", "ashby.json")
+ashby_names = json.load(open(names_path, encoding="utf-8")) if os.path.exists(names_path) else {}
+for (ats, slug), b in boards.items():
+    if not b["name"] and ats == "ashby":
+        b["name"] = ashby_names.get(slug, "")
+
 rows = sorted(boards.items(), key=lambda kv: (-kv[1]["jobs"], kv[0]))
 with open("boards.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)

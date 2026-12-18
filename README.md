@@ -10,6 +10,8 @@ It's handy if you're:
 - researching hiring (who is hiring, how much, remote share, pay transparency);
 - working in sales or recruiting tech and want to know which companies use Greenhouse, Ashby or Lever.
 
+To browse it on the web: [companies using Greenhouse](https://dougalpaw.com/data/companies-using-greenhouse/), [Ashby](https://dougalpaw.com/data/companies-using-ashby/) and [Lever](https://dougalpaw.com/data/companies-using-lever/).
+
 Refreshed every Monday by a GitHub Action from a daily snapshot. See `stats.json` for the snapshot date.
 
 ## Files
@@ -29,7 +31,7 @@ Refreshed every Monday by a GitHub Action from a daily snapshot. See `stats.json
 | --- | --- |
 | `ats` | `greenhouse`, `ashby`, `lever` or `lever-eu` (Lever's EU host) |
 | `slug` | Board token used in the board and API URLs |
-| `company_name` | Name as published on the board (empty for Lever, whose API doesn't publish one) |
+| `company_name` | Name as published by the ATS. Ashby names come from the title of the public board page (`names/ashby.json`, refreshed occasionally); empty for Lever, which publishes no name |
 | `open_jobs` | Open postings on the board |
 | `remote_jobs` | Postings marked remote by the ATS, or with "remote" in a location |
 | `jobs_with_pay_range` | Postings with a structured pay range in the ATS data |
