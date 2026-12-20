@@ -20,17 +20,19 @@ I = re.I
 VISA_NO = [re.compile(p, I) for p in [
     r"\b(unable|not able|cannot|can ?not|can't|will not|won't|do not|don't|does not|doesn't|are not|is not|aren't|isn't|not in a position|no longer|not currently)\b[^.;\n]{0,50}\b((visa|immigration|employment|work|h-?1b|employer)\s+sponsorship|sponsor\s+(visas?|h-?1b|work|employment|immigration|you|candidates|applicants|individuals))\b",
     r"\bwithout\s+(the\s+need\s+for\s+|requiring\s+|needing\s+)?(current\s+or\s+future\s+)?(employer[- ]|company[- ]|visa\s+|immigration\s+)?sponsorship\b(?!\s+for\s+(an?\s+)?(export|license|licence))",
-    r"\b(visa|immigration|employment|work)\s+sponsorship\b[^.;\n]{0,40}\b(not\s+(be\s+)?(available|offered|provided|possible)|unavailable)\b",
+    r"\b(visa|immigration|employment|work|permit|h-?1b)\s+sponsorship\b[^.;\n]{0,40}\b(not\s+(be\s+)?(available|offered|provided|possible)|unavailable)\b",
+    r"\bsponsorship\s*(available|offered|provided)?\s*[:?]\s*no\b",
     r"\bno\s+(visa|immigration|h-?1b)\s+sponsorship\b",
     r"\b(visa|h-?1b|immigration)\s+sponsorship\s+(is\s+)?not\b",
 ]]
 VISA_YES = [re.compile(p, I) for p in [
-    r"\b(visa|immigration|h-?1b|work\s+permit)\s+sponsorship\b[^.;\n]{0,40}\b(is\s+|are\s+)?(available|offered|provided|possible|supported)\b",
-    r"\b(we|will|can|able to|happy to|do|does|is able to|are able to)\s+(offer|provide|support|sponsor)\s+(full\s+)?(visas?|immigration|h-?1b|work\s+permits?)(\s+sponsorship)?\b",
+    r"\b(visa|immigration|h-?1b|work\s+permit)\s+sponsorship\b(?:(?!\b(not|whether|if)\b)[^.;\n]){0,40}\b(is\s+|are\s+)?(available|offered|provided|possible|supported)\b(?!\s*[:?]\s*no\b)",
+    r"\b(we|will|can|able to|happy to|do|does|is able to|are able to)\s+(offer|provide|support|sponsor)\s+(full\s+)?(visas?|immigration|h-?1b|work\s+permits?)(\s+sponsorship)?\b(?!\s+transfers?)",
     r"\bsponsor\s+(your\s+|a\s+|the\s+)?(visas?|work\s+permits?|h-?1b|work\s+visas?)\b",
-    r"\b(open\s+to|offers?|offering|including|includes)\s+(visa|immigration)\s+sponsorship\b",
+    r"\b(open\s+to|offers?|offering)\s+(visa|immigration)\s+sponsorship\b",
+    r"\b(relocation|relocate|moving)\b[^.;\n]{0,80}\b(including|includes)\s+(visa|immigration)\s+sponsorship\b",
 ]]
-NEG = re.compile(r"\b(not|no|unable|cannot|can't|won't|don't|doesn't|aren't|isn't|never)\b[^.;\n!?]*$", I)
+NEG = re.compile(r"\b(not|no|unable|cannot|can't|won't|don't|doesn't|aren't|isn't|never|without|whether)\b[^.;\n!?]*$", I)
 
 def sentence(text, m):
     a = max(text.rfind(c, 0, m.start()) for c in ".!?\n") + 1
@@ -42,12 +44,14 @@ def classify(text):
     """Return ('offered'|'not-offered'|None, evidence sentence)."""
     if not text or not re.search("sponsor", text, I):
         return None, ""
+    text = text.replace("\u2019", "'").replace("\u2018", "'")
     no = next((m for r in VISA_NO for m in [r.search(text)] if m), None)
-    yes = next((m for r in VISA_YES for m in r.finditer(text) if not NEG.search(text[max(0, m.start() - 50):m.start()])), None)
+    yes = next((m for r in VISA_YES for m in r.finditer(text) if not NEG.search(text[max(0, m.start() - 50):m.start()]) and not QUESTION.match(text, m.end())), None)
     if no and not yes: return "not-offered", sentence(text, no)
     if yes and not no: return "offered", sentence(text, yes)
     return None, ""
 
+QUESTION = re.compile(r"[^.!?\n]*\?")
 TAG = re.compile(r"<[^>]+>")
 def strip(h): return re.sub(r"[ \t]+", " ", html.unescape(TAG.sub("\n", html.unescape(h or ""))))
 
@@ -116,7 +120,15 @@ if __name__ == "__main__":
                      ("Comply with export laws without sponsorship for an export license.", None), ("Act as executive sponsor for key deals.", None),
                      ("An active clearance is not required, and we will sponsor the clearance process.", None),
                      ("We do sponsor visas! However, we are not able to sponsor visas for every role.", None),
-                     ("We are not currently able to sponsor visas for fellows.", "not-offered"), ("", None)]:
+                     ("We are not currently able to sponsor visas for fellows.", "not-offered"), ("", None),
+                     ("Visa Sponsorship Available: No", "not-offered"), ("Each posting states whether visa sponsorship for employment is available for that role.", None),
+                     ("Visa/work permit sponsorship is not available.", "not-offered"), ("At the moment, this role isn\u2019t open to visa sponsorship applications.", "not-offered"),
+                     ("We can\u2019t offer visa sponsorship for this role.", "not-offered"), ("Can you sponsor visas?", None),
+                     ("Working knowledge of work authorization, including visa sponsorship and renewals.", None),
+                     ("Relocation support, including visa sponsorship and allowance.", "offered"),
+                     ("You are allowed to work in the US without needing us to sponsor a visa.", None),
+                     ("Authorized to work in the US; we support visa transfers only, not new sponsorships", None),
+                     ("Visa sponsorship available if needed.", "offered"), ("If you are exceptional, we will sponsor your visa.", "offered"), ("We sponsor H1B, O1, EB1, L1, STEM OPT, and more.", "offered")]:
             assert classify(t)[0] == v, (t, classify(t))
         print("selftest ok", classify("Hi. ✅ We can sponsor visas for the UK (not Spain). Bye"))
     else:
