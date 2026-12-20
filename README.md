@@ -24,6 +24,8 @@ Refreshed every Monday by a GitHub Action from a daily snapshot. See `stats.json
 | `salary_ranges.csv` / `.json` | Posted annual pay ranges by role family, region and seniority (see below) |
 | `remote_vs_onsite.csv` | US posted pay for remote vs on-site/hybrid roles, by role family (see below) |
 | `scripts/salaries.py` | Builds the salary files from the same snapshot |
+| `visa_sponsorship.csv` / `visa_stats.json` | Companies whose job posts say they offer, or rule out, visa sponsorship (see below) |
+| `scripts/visa.py` | Weekly scan of job descriptions for sponsorship statements |
 
 ### `boards.csv` columns
 
@@ -59,6 +61,20 @@ These are **posted ranges, not pay**. Sales ranges often include commission (OTE
 ### `remote_vs_onsite.csv` columns
 
 US jobs only, using the ATS's own workplace type (jobs without one are left out). Each role family is split three ways: **Remote**, **On-site/hybrid: SF Bay Area, New York, Seattle**, and **On-site/hybrid: elsewhere in the US**. A role is published only if all three cells have at least 30 ranges. Columns match `salary_ranges.csv`, with `workplace` in place of `seniority`. A summary is at [dougalpaw.com/data/remote-vs-onsite-pay](https://dougalpaw.com/data/remote-vs-onsite-pay/).
+
+### `visa_sponsorship.csv` columns
+
+Every week `scripts/visa.py` reads the open jobs on each Greenhouse, Ashby and Lever board in `boards.csv` (with descriptions, from the same public APIs) and looks for explicit statements such as "we can sponsor your visa" or "we are unable to provide visa sponsorship". Only boards with at least one such statement are listed.
+
+| Column | Meaning |
+| --- | --- |
+| `ats`, `slug`, `company_name`, `board_url` | As in `boards.csv` |
+| `open_jobs` | Open jobs scanned on the board |
+| `jobs_offering_sponsorship` | Jobs whose description says sponsorship is offered |
+| `jobs_ruling_out_sponsorship` | Jobs whose description says it isn't |
+| `example_offering` / `example_ruling_out` | The most common matching sentence, quoted from the job post |
+
+Offers are often limited to one country, so read the quoted wording. Matching is automatic and can be wrong; jobs that say both, or neither, are not counted. Not legal or immigration advice. A readable version is at [dougalpaw.com/data/companies-that-sponsor-visas](https://dougalpaw.com/data/companies-that-sponsor-visas/).
 
 ## How it's built
 
