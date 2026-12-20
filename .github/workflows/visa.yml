@@ -1,0 +1,24 @@
+name: Weekly visa sponsorship scan
+on:
+  schedule:
+    - cron: "30 8 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  visa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/visa.py --selftest && python scripts/visa.py
+      - run: |
+          git config user.name "Pup (Dougal Paw bot)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase -q
+          git add visa_sponsorship.csv visa_stats.json
+          git diff --cached --quiet || git commit -m "Visa sponsorship scan $(date -u +%F)"
+          git push

@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Visa sponsorship statements in public job posts, per board. Writes visa_sponsorship.csv.
+
+For every Greenhouse, Ashby and Lever board in boards.csv, fetch the open jobs (with descriptions) from the
+public job-board API and look for explicit sponsorship statements ("we can sponsor your visa",
+"we are unable to provide visa sponsorship"). Most jobs say nothing either way; those count as unstated.
+The rules mirror inferVisaSponsorship() in the ATS Jobs Feed Actor.
+Usage: python scripts/visa.py [--limit N]"""
+import csv, html, json, re, sys, time, urllib.request
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+
+UA = {"User-Agent": "ats-job-boards-dataset (+https://github.com/dougal-paw/ats-job-boards)"}
+API = {"greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true",
+       "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}",
+       "lever": "https://api.lever.co/v0/postings/{}?mode=json",
+       "lever-eu": "https://api.eu.lever.co/v0/postings/{}?mode=json"}
+
+I = re.I
+VISA_NO = [re.compile(p, I) for p in [
+    r"\b(unable|not able|cannot|can ?not|can't|will not|won't|do not|don't|does not|doesn't|are not|is not|aren't|isn't|not in a position|no longer|not currently)\b[^.;\n]{0,50}\b((visa|immigration|employment|work|h-?1b|employer)\s+sponsorship|sponsor\s+(visas?|h-?1b|work|employment|immigration|you|candidates|applicants|individuals))\b",
+    r"\bwithout\s+(the\s+need\s+for\s+|requiring\s+|needing\s+)?(current\s+or\s+future\s+)?(employer[- ]|company[- ]|visa\s+|immigration\s+)?sponsorship\b(?!\s+for\s+(an?\s+)?(export|license|licence))",
+    r"\b(visa|immigration|employment|work)\s+sponsorship\b[^.;\n]{0,40}\b(not\s+(be\s+)?(available|offered|provided|possible)|unavailable)\b",
+    r"\bno\s+(visa|immigration|h-?1b)\s+sponsorship\b",
+    r"\b(visa|h-?1b|immigration)\s+sponsorship\s+(is\s+)?not\b",
+]]
+VISA_YES = [re.compile(p, I) for p in [
+    r"\b(visa|immigration|h-?1b|work\s+permit)\s+sponsorship\b[^.;\n]{0,40}\b(is\s+|are\s+)?(available|offered|provided|possible|supported)\b",
+    r"\b(we|will|can|able to|happy to|do|does|is able to|are able to)\s+(offer|provide|support|sponsor)\s+(full\s+)?(visas?|immigration|h-?1b|work\s+permits?)(\s+sponsorship)?\b",
+    r"\bsponsor\s+(your\s+|a\s+|the\s+)?(visas?|work\s+permits?|h-?1b|work\s+visas?)\b",
+    r"\b(open\s+to|offers?|offering|including|includes)\s+(visa|immigration)\s+sponsorship\b",
+]]
+NEG = re.compile(r"\b(not|no|unable|cannot|can't|won't|don't|doesn't|aren't|isn't|never)\b[^.;\n!?]*$", I)
+
+def sentence(text, m):
+    a = max(text.rfind(c, 0, m.start()) for c in ".!?\n") + 1
+    ends = [i for i in (text.find(c, m.end()) for c in ".!?\n") if i != -1]
+    s = re.sub(r"\s+", " ", text[a:(min(ends) + 1 if ends else len(text))]).strip(" -•*✅📍")
+    return s[:200]
+
+def classify(text):
+    """Return ('offered'|'not-offered'|None, evidence sentence)."""
+    if not text or not re.search("sponsor", text, I):
+        return None, ""
+    no = next((m for r in VISA_NO for m in [r.search(text)] if m), None)
+    yes = next((m for r in VISA_YES for m in r.finditer(text) if not NEG.search(text[max(0, m.start() - 50):m.start()])), None)
+    if no and not yes: return "not-offered", sentence(text, no)
+    if yes and not no: return "offered", sentence(text, yes)
+    return None, ""
+
+TAG = re.compile(r"<[^>]+>")
+def strip(h): return re.sub(r"[ \t]+", " ", html.unescape(TAG.sub("\n", html.unescape(h or ""))))
+
+def texts(ats, data):
+    if ats == "greenhouse":
+        return [strip(j.get("content")) for j in data.get("jobs", [])]
+    if ats == "ashby":
+        return [j.get("descriptionPlain") or strip(j.get("descriptionHtml")) for j in data.get("jobs", []) if j.get("isListed", True)]
+    return [" \n".join([j.get("descriptionPlain") or "", j.get("additionalPlain") or ""] + [strip(l.get("content")) for l in j.get("lists") or []]) for j in data]
+
+def fetch(row):
+    ats, slug = row["ats"], row["slug"]
+    for attempt in range(3):
+        try:
+            if ats.startswith("lever"): time.sleep(1)  # Lever: about one request per second overall
+            with urllib.request.urlopen(urllib.request.Request(API[ats].format(slug), headers=UA), timeout=60) as r:
+                data = json.loads(r.read())
+            break
+        except Exception as e:
+            if getattr(e, "code", None) == 404: return row, None
+            time.sleep(2 + 3 * attempt)
+    else:
+        return row, None
+    ts = texts(ats, data)
+    res = Counter(); ev = {"offered": Counter(), "not-offered": Counter()}
+    for t in ts:
+        v, s = classify(t)
+        res[v] += 1
+        if v: ev[v][s] += 1
+    return row, {"jobs": len(ts), "offered": res["offered"], "not": res["not-offered"],
+                 "ev_yes": ev["offered"].most_common(1)[0][0] if ev["offered"] else "",
+                 "ev_no": ev["not-offered"].most_common(1)[0][0] if ev["not-offered"] else ""}
+
+def main():
+    limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
+    rows = [r for r in csv.DictReader(open("boards.csv", encoding="utf-8")) if r["ats"] in API]
+    rows = rows[:limit] if limit else rows
+    gh = [r for r in rows if not r["ats"].startswith("lever")]
+    lv = [r for r in rows if r["ats"].startswith("lever")]
+    out = []
+    with ThreadPoolExecutor(6) as ex:
+        out += list(ex.map(fetch, gh))
+    with ThreadPoolExecutor(1) as ex:
+        out += list(ex.map(fetch, lv))
+    fields = ["ats", "slug", "company_name", "open_jobs", "jobs_offering_sponsorship", "jobs_ruling_out_sponsorship",
+              "example_offering", "example_ruling_out", "board_url"]
+    w = csv.writer(open("visa_sponsorship.csv", "w", newline="", encoding="utf-8"))
+    w.writerow(fields)
+    tot = Counter()
+    for row, r in sorted(out, key=lambda x: (-(x[1] or {}).get("offered", 0), -(x[1] or {}).get("not", 0), x[0]["slug"])):
+        if not r or not r["jobs"]: continue
+        tot["boards"] += 1; tot["jobs"] += r["jobs"]; tot["offered"] += r["offered"]; tot["not"] += r["not"]
+        tot["b_off"] += r["offered"] > 0; tot["b_not"] += r["not"] > 0
+        if not (r["offered"] or r["not"]): continue
+        w.writerow([row["ats"], row["slug"], row["company_name"], r["jobs"], r["offered"], r["not"], r["ev_yes"], r["ev_no"], row["board_url"]])
+    json.dump({"generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "boardsScanned": tot["boards"], "jobsScanned": tot["jobs"],
+               "jobsOffering": tot["offered"], "jobsRulingOut": tot["not"], "boardsOffering": tot["b_off"], "boardsRulingOut": tot["b_not"]},
+              open("visa_stats.json", "w"), indent=1)
+    print(dict(tot))
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        for t, v in [("We can sponsor your visa.", "offered"), ("Visa sponsorship is available for Germany only.", "offered"),
+                     ("Please note we are unable to provide relocation or visa sponsorship for this position.", "not-offered"),
+                     ("Must work without employer sponsorship now or in the future.", "not-offered"),
+                     ("Comply with export laws without sponsorship for an export license.", None), ("Act as executive sponsor for key deals.", None),
+                     ("An active clearance is not required, and we will sponsor the clearance process.", None),
+                     ("We do sponsor visas! However, we are not able to sponsor visas for every role.", None),
+                     ("We are not currently able to sponsor visas for fellows.", "not-offered"), ("", None)]:
+            assert classify(t)[0] == v, (t, classify(t))
+        print("selftest ok", classify("Hi. ✅ We can sponsor visas for the UK (not Spain). Bye"))
+    else:
+        main()
