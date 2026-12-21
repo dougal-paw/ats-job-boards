@@ -1,58 +1,58 @@
 role,region,workplace,currency,n,p25_mid,median_mid,p75_mid,median_min,median_max,median_spread_pct
-All roles,United States,Remote,USD,8936,128000,170000,215000,150000,192000,22
-All roles,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,10152,160000,202000,252000,170000,230000,27
-All roles,United States,On-site/hybrid: elsewhere in the US,USD,8479,110000,156000,215000,126000,185000,32
-Engineering manager,United States,Remote,USD,114,206000,233000,260000,200000,265000,22
-Engineering manager,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,158,250000,285000,352000,240000,322000,24
-Engineering manager,United States,On-site/hybrid: elsewhere in the US,USD,40,199000,232000,282000,200000,270000,22
-Machine learning / AI engineer,United States,Remote,USD,186,190000,220000,269000,190000,250000,29
-Machine learning / AI engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,344,210000,255000,300000,200000,300000,39
-Machine learning / AI engineer,United States,On-site/hybrid: elsewhere in the US,USD,72,170000,194000,233000,150000,229000,40
-Data engineer,United States,Remote,USD,72,141000,171000,197000,149000,190000,22
-Data engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,104,185000,208000,230000,176000,240000,29
-Data engineer,United States,On-site/hybrid: elsewhere in the US,USD,54,133000,150000,165000,134000,170000,30
-Security engineer,United States,Remote,USD,149,161000,196000,230000,167000,220000,24
-Security engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,128,222000,256000,300000,203000,300000,29
-Security engineer,United States,On-site/hybrid: elsewhere in the US,USD,51,143000,177000,206000,135000,204000,49
-DevOps / SRE / infrastructure,United States,Remote,USD,128,157000,190000,220000,161000,218000,25
-DevOps / SRE / infrastructure,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,150,193000,225000,265000,190000,252000,32
-DevOps / SRE / infrastructure,United States,On-site/hybrid: elsewhere in the US,USD,109,135000,156000,180000,112000,201000,45
-Hardware / embedded engineer,United States,Remote,USD,36,142000,169000,210000,130000,196000,33
-Hardware / embedded engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,153,161000,200000,250000,160000,230000,30
-Hardware / embedded engineer,United States,On-site/hybrid: elsewhere in the US,USD,198,147000,170000,195000,140000,195000,28
-Software engineer,United States,Remote,USD,632,164000,196000,228000,166000,220000,28
-Software engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,1313,200000,238000,286000,190000,285000,35
-Software engineer,United States,On-site/hybrid: elsewhere in the US,USD,471,134000,165000,196000,134000,200000,32
-Product designer,United States,Remote,USD,80,172000,196000,216000,170000,218000,23
-Product designer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,158,185000,209000,231000,175000,245000,26
-Product designer,United States,On-site/hybrid: elsewhere in the US,USD,30,160000,201000,210000,165000,238000,47
-Product manager,United States,Remote,USD,432,158000,191000,227000,165000,220000,23
-Product manager,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,509,190000,222000,265000,186000,250000,26
-Product manager,United States,On-site/hybrid: elsewhere in the US,USD,174,150000,183000,202000,150000,203000,26
-Solutions / sales engineer,United States,Remote,USD,360,159000,185000,214000,160000,210000,25
-Solutions / sales engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,324,175000,201000,240000,170000,240000,30
-Solutions / sales engineer,United States,On-site/hybrid: elsewhere in the US,USD,88,147000,170000,200000,140000,203000,33
-Account executive,United States,Remote,USD,728,135000,171000,290000,152000,190000,21
-Account executive,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,480,167000,230000,300000,200000,260000,22
-Account executive,United States,On-site/hybrid: elsewhere in the US,USD,106,111000,152000,225000,125000,188000,18
-Sales development (SDR/BDR),United States,Remote,USD,43,63000,70000,97000,70000,80000,15
-Sales development (SDR/BDR),United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,143,88000,106000,140000,95000,120000,21
-Sales development (SDR/BDR),United States,On-site/hybrid: elsewhere in the US,USD,35,62000,75000,86000,60000,90000,18
-Account / customer success manager,United States,Remote,USD,325,105000,140000,190000,120000,170000,29
-Account / customer success manager,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,223,131000,163000,212000,150000,185000,22
-Account / customer success manager,United States,On-site/hybrid: elsewhere in the US,USD,73,95000,115000,143000,105000,127000,17
-Customer support,United States,Remote,USD,104,55000,80000,125000,70000,90000,31
+All roles,United States,Remote,USD,8952,127000,170000,215000,150000,192000,22
+All roles,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,10164,160000,201000,253000,170000,230000,27
+All roles,United States,On-site/hybrid: elsewhere in the US,USD,8526,110000,156000,215000,127000,185000,32
+Engineering manager,United States,Remote,USD,111,208000,235000,260000,200000,265000,22
+Engineering manager,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,163,249000,285000,354000,240000,320000,24
+Engineering manager,United States,On-site/hybrid: elsewhere in the US,USD,40,193000,232000,282000,200000,265000,22
+Machine learning / AI engineer,United States,Remote,USD,185,190000,220000,270000,190000,250000,30
+Machine learning / AI engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,341,210000,255000,300000,200000,300000,38
+Machine learning / AI engineer,United States,On-site/hybrid: elsewhere in the US,USD,72,170000,189000,230000,150000,226000,37
+Data engineer,United States,Remote,USD,70,141000,170000,195000,145000,192000,26
+Data engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,106,185000,208000,230000,176000,240000,29
+Data engineer,United States,On-site/hybrid: elsewhere in the US,USD,55,133000,150000,165000,134000,170000,30
+Security engineer,United States,Remote,USD,153,167000,197000,230000,167000,220000,24
+Security engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,129,222000,262000,300000,200000,300000,29
+Security engineer,United States,On-site/hybrid: elsewhere in the US,USD,50,142000,178000,206000,133000,205000,49
+DevOps / SRE / infrastructure,United States,Remote,USD,123,157000,190000,220000,162000,219000,25
+DevOps / SRE / infrastructure,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,154,193000,225000,270000,190000,256000,33
+DevOps / SRE / infrastructure,United States,On-site/hybrid: elsewhere in the US,USD,111,135000,156000,180000,112000,203000,50
+Hardware / embedded engineer,United States,Remote,USD,38,142000,159000,209000,128000,199000,33
+Hardware / embedded engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,156,162000,200000,246000,160000,230000,30
+Hardware / embedded engineer,United States,On-site/hybrid: elsewhere in the US,USD,204,147000,170000,195000,140000,195000,28
+Software engineer,United States,Remote,USD,609,164000,196000,229000,167000,220000,28
+Software engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,1308,200000,238000,288000,190000,285000,35
+Software engineer,United States,On-site/hybrid: elsewhere in the US,USD,470,134000,165000,197000,134000,200000,32
+Product manager,United States,Remote,USD,428,159000,191000,228000,165000,220000,22
+Product manager,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,508,192000,222000,265000,190000,250000,26
+Product manager,United States,On-site/hybrid: elsewhere in the US,USD,172,150000,183000,202000,150000,202000,25
+Solutions / sales engineer,United States,Remote,USD,368,158000,185000,214000,160000,210000,25
+Solutions / sales engineer,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,327,175000,202000,240000,170000,240000,31
+Solutions / sales engineer,United States,On-site/hybrid: elsewhere in the US,USD,88,147000,172000,200000,140000,203000,32
+Account executive,United States,Remote,USD,731,135000,171000,290000,151000,190000,21
+Account executive,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,483,165000,230000,300000,200000,260000,21
+Account executive,United States,On-site/hybrid: elsewhere in the US,USD,108,112000,157000,225000,130000,184000,18
+Sales development (SDR/BDR),United States,Remote,USD,44,62000,70000,91000,68000,75000,12
+Sales development (SDR/BDR),United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,146,88000,106000,139000,94000,120000,21
+Sales development (SDR/BDR),United States,On-site/hybrid: elsewhere in the US,USD,35,62000,75000,84000,60000,85000,18
+Account / customer success manager,United States,Remote,USD,333,102000,140000,190000,120000,170000,29
+Account / customer success manager,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,222,133000,162000,210000,145000,183000,22
+Account / customer success manager,United States,On-site/hybrid: elsewhere in the US,USD,73,85000,115000,138000,105000,126000,17
+Customer support,United States,Remote,USD,105,55000,78000,125000,67000,85000,30
 Customer support,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,52,103000,140000,168000,122000,152000,28
-Customer support,United States,On-site/hybrid: elsewhere in the US,USD,31,65000,88000,124000,80000,105000,17
-Marketing,United States,Remote,USD,499,131000,165000,202000,145000,180000,22
-Marketing,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,641,148000,176000,210000,150000,200000,25
-Marketing,United States,On-site/hybrid: elsewhere in the US,USD,145,98000,145000,195000,125000,160000,24
-Finance / accounting,United States,Remote,USD,236,114000,143000,179000,124000,166000,22
-Finance / accounting,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,332,148000,180000,238000,160000,206000,24
-Finance / accounting,United States,On-site/hybrid: elsewhere in the US,USD,261,82000,109000,146000,97000,126000,22
-Legal / compliance,United States,Remote,USD,190,130000,182000,235000,160000,202000,22
-Legal / compliance,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,231,180000,226000,270000,197000,250000,23
-Legal / compliance,United States,On-site/hybrid: elsewhere in the US,USD,172,58000,92000,151000,65000,104000,23
-Operations,United States,Remote,USD,235,113000,152000,191000,130000,170000,22
-Operations,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,397,140000,171000,215000,150000,200000,24
-Operations,United States,On-site/hybrid: elsewhere in the US,USD,189,104000,131000,165000,110000,150000,22
+Customer support,United States,On-site/hybrid: elsewhere in the US,USD,32,65000,88000,123000,80000,100000,17
+Marketing,United States,Remote,USD,498,130000,165000,202000,145000,180000,22
+Marketing,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,644,150000,177000,211000,150000,200000,26
+Marketing,United States,On-site/hybrid: elsewhere in the US,USD,148,98000,145000,195000,125000,160000,23
+Recruiter / talent,United States,Remote,USD,30,115000,140000,165000,115000,160000,26
+Recruiter / talent,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,95,140000,165000,205000,140000,190000,27
+Recruiter / talent,United States,On-site/hybrid: elsewhere in the US,USD,38,101000,142000,173000,125000,158000,22
+Finance / accounting,United States,Remote,USD,239,112000,142000,180000,124000,165000,22
+Finance / accounting,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,336,148000,184000,240000,161000,210000,24
+Finance / accounting,United States,On-site/hybrid: elsewhere in the US,USD,261,82000,110000,146000,100000,126000,22
+Legal / compliance,United States,Remote,USD,189,129000,184000,236000,160000,205000,22
+Legal / compliance,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,221,180000,226000,270000,197000,255000,23
+Legal / compliance,United States,On-site/hybrid: elsewhere in the US,USD,170,58000,90000,152000,65000,103000,23
+Operations,United States,Remote,USD,236,113000,155000,193000,131000,171000,22
+Operations,United States,"On-site/hybrid: SF Bay Area, New York, Seattle",USD,387,140000,171000,215000,150000,200000,24
+Operations,United States,On-site/hybrid: elsewhere in the US,USD,189,104000,131000,168000,110000,150000,22
