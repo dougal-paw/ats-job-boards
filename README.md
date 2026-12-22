@@ -25,6 +25,7 @@ Refreshed every Monday by a GitHub Action from a daily snapshot. See `stats.json
 | `remote_vs_onsite.csv` | US posted pay for remote vs on-site/hybrid roles, by role family (see below) |
 | `scripts/salaries.py` | Builds the salary files from the same snapshot |
 | `visa_sponsorship.csv` / `visa_stats.json` | Companies whose job posts say they offer, or rule out, visa sponsorship (see below) |
+| `visa_by_country.csv` | The same offers broken down by country (see below) |
 | `scripts/visa.py` | Weekly scan of job descriptions for sponsorship statements |
 
 ### `boards.csv` columns
@@ -75,6 +76,10 @@ Every week `scripts/visa.py` reads the open jobs on each Greenhouse, Ashby and L
 | `example_offering` / `example_ruling_out` | The most common matching sentence, quoted from the job post |
 
 Offers are often limited to one country, so read the quoted wording. Matching is automatic and can be wrong; jobs that say both, or neither, are not counted. Not legal or immigration advice. A readable version is at [dougalpaw.com/data/companies-that-sponsor-visas](https://dougalpaw.com/data/companies-that-sponsor-visas/).
+
+### `visa_by_country.csv` columns
+
+One row per company and country: `country`, `ats`, `slug`, `company_name`, `jobs_offering_sponsorship_in_country`, `example_offering`, `board_url`. A job counts for a country when its sponsorship sentence names that country ("we can sponsor visas to Germany"), or, if it names none, when the job is located there (from the ATS location fields). Remote posts listing more than three countries without naming one are left out. Browse it by country at [dougalpaw.com/data/companies-that-sponsor-visas](https://dougalpaw.com/data/companies-that-sponsor-visas/#by-country).
 
 ## How it's built
 

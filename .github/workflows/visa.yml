@@ -18,7 +18,7 @@ jobs:
       - run: |
           git config user.name "Pup (Dougal Paw bot)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add visa_sponsorship.csv visa_stats.json
+          git add visa_sponsorship.csv visa_stats.json visa_by_country.csv
           git diff --cached --quiet || git commit -m "Visa sponsorship scan $(date -u +%F)"
           git pull --rebase -q
           git push

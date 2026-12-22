@@ -52,15 +52,59 @@ def classify(text):
     return None, ""
 
 QUESTION = re.compile(r"[^.!?\n]*\?")
+# Country of an offering job, from the ATS location fields (a job can list several).
+COUNTRIES = [
+    ("United States", r"\b(united states|usa|u\.s\.a?\.?|us|new york|nyc|san francisco|bay area|seattle|austin|boston|los angeles|chicago|denver|palo alto|mountain view|menlo park|redwood city|san jose|sunnyvale|san mateo|oakland|berkeley|south san francisco|atlanta|miami|washington,? d\.?c\.?|philadelphia|pittsburgh|houston|dallas|san diego|salt lake city|portland|minneapolis|detroit|raleigh|nashville|phoenix|cambridge, ma|el segundo|hawthorne|irvine|brooklyn)\b"),
+    ("US state", r", ?(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)\b"),
+    ("United Kingdom", r"\b(united kingdom|uk|england|scotland|wales|great britain|london|manchester|edinburgh|bristol|belfast|leeds|glasgow|birmingham|oxford|cambridge, uk|cambridge, england)\b"),
+    ("Canada", r"\b(canada|toronto|vancouver|montr[eé]al|ottawa|calgary|waterloo|ontario|british columbia|quebec)\b"),
+    ("Germany", r"\b(germany|deutschland|berlin|munich|m[uü]nchen|hamburg|frankfurt|cologne|k[oö]ln|stuttgart|dusseldorf|d[uü]sseldorf)\b"),
+    ("Netherlands", r"\b(netherlands|holland|amsterdam|rotterdam|utrecht|the hague|eindhoven|delft)\b"),
+    ("Ireland", r"\b(ireland|dublin|cork|galway)\b"),
+    ("France", r"\b(france|paris|lyon|toulouse|marseille)\b"),
+    ("Spain", r"\b(spain|madrid|barcelona|valencia|m[aá]laga)\b"),
+    ("Switzerland", r"\b(switzerland|z[uü]rich|geneva|gen[eè]ve|lausanne|basel|zug)\b"),
+    ("Sweden", r"\b(sweden|stockholm|gothenburg|malm[oö])\b"),
+    ("Denmark", r"\b(denmark|copenhagen)\b"),
+    ("Portugal", r"\b(portugal|lisbon|porto)\b"),
+    ("Poland", r"\b(poland|warsaw|krak[oó]w|wroc[lł]aw)\b"),
+    ("Australia", r"\b(australia|sydney|melbourne|brisbane|perth|canberra|adelaide)\b"),
+    ("New Zealand", r"\b(new zealand|auckland|wellington|christchurch|hamilton, nz)\b"),
+    ("Singapore", r"\bsingapore\b"),
+    ("United Arab Emirates", r"\b(united arab emirates|uae|dubai|abu dhabi)\b"),
+    ("Japan", r"\b(japan|tokyo|osaka)\b"),
+    ("India", r"\b(india|bangalore|bengaluru|mumbai|hyderabad|pune|chennai|gurgaon|gurugram|new delhi|noida)\b"),
+]
+COUNTRIES = [(n, re.compile(p, I)) for n, p in COUNTRIES]
+ISO = {"US": "United States", "GB": "United Kingdom", "UK": "United Kingdom", "CA": "Canada", "DE": "Germany", "NL": "Netherlands",
+       "IE": "Ireland", "FR": "France", "ES": "Spain", "CH": "Switzerland", "SE": "Sweden", "DK": "Denmark", "PT": "Portugal",
+       "PL": "Poland", "AU": "Australia", "NZ": "New Zealand", "SG": "Singapore", "AE": "United Arab Emirates", "JP": "Japan", "IN": "India"}
+def countries(locs, states=True):
+    out = set()
+    for l in locs:
+        if not l: continue
+        l = str(l)
+        if l.upper() in ISO: out.add(ISO[l.upper()]); continue
+        found = {n for n, r in COUNTRIES if r.search(l) and (states or n != "US state")}
+        if found - {"US state"}: found.discard("US state")  # "Berlin, DE" is Germany, not Delaware
+        out.update("United States" if n == "US state" else n for n in found)
+    return out
+
 TAG = re.compile(r"<[^>]+>")
 def strip(h): return re.sub(r"[ \t]+", " ", html.unescape(TAG.sub("\n", html.unescape(h or ""))))
 
 def texts(ats, data):
+    """[(description text, [location strings])] per job."""
     if ats == "greenhouse":
-        return [strip(j.get("content")) for j in data.get("jobs", [])]
+        return [(strip(j.get("content")), [(j.get("location") or {}).get("name")] + [o.get("location") or o.get("name") for o in j.get("offices") or []])
+                for j in data.get("jobs", [])]
     if ats == "ashby":
-        return [j.get("descriptionPlain") or strip(j.get("descriptionHtml")) for j in data.get("jobs", []) if j.get("isListed", True)]
-    return [" \n".join([j.get("descriptionPlain") or "", j.get("additionalPlain") or ""] + [strip(l.get("content")) for l in j.get("lists") or []]) for j in data]
+        return [(j.get("descriptionPlain") or strip(j.get("descriptionHtml")),
+                 [j.get("location"), ((j.get("address") or {}).get("postalAddress") or {}).get("addressCountry")] + [x.get("location") for x in j.get("secondaryLocations") or []])
+                for j in data.get("jobs", []) if j.get("isListed", True)]
+    return [(" \n".join([j.get("descriptionPlain") or "", j.get("additionalPlain") or ""] + [strip(l.get("content")) for l in j.get("lists") or []]),
+             [(j.get("categories") or {}).get("location"), j.get("country")] + list((j.get("categories") or {}).get("allLocations") or []))
+            for j in data]
 
 def fetch(row):
     ats, slug = row["ats"], row["slug"]
@@ -76,14 +120,21 @@ def fetch(row):
     else:
         return row, None
     ts = texts(ats, data)
-    res = Counter(); ev = {"offered": Counter(), "not-offered": Counter()}
-    for t in ts:
+    res = Counter(); ev = {"offered": Counter(), "not-offered": Counter()}; byc = Counter(); evc = {}
+    for t, locs in ts:
         v, s = classify(t)
         res[v] += 1
         if v: ev[v][s] += 1
+        if v == "offered":
+            said = countries([s], states=False)  # "we can sponsor visas to Germany" limits the offer
+            cs = said or countries(locs)
+            if not said and len(cs) > 3: cs = set()  # multi-country remote post with no country named: ambiguous
+            for c in cs:
+                byc[c] += 1; evc.setdefault(c, Counter())[s] += 1
     return row, {"jobs": len(ts), "offered": res["offered"], "not": res["not-offered"],
                  "ev_yes": ev["offered"].most_common(1)[0][0] if ev["offered"] else "",
-                 "ev_no": ev["not-offered"].most_common(1)[0][0] if ev["not-offered"] else ""}
+                 "ev_no": ev["not-offered"].most_common(1)[0][0] if ev["not-offered"] else "",
+                 "byc": {c: (n, evc[c].most_common(1)[0][0]) for c, n in byc.items()}}
 
 def main():
     limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
@@ -107,6 +158,11 @@ def main():
         tot["b_off"] += r["offered"] > 0; tot["b_not"] += r["not"] > 0
         if not (r["offered"] or r["not"]): continue
         w.writerow([row["ats"], row["slug"], row["company_name"], r["jobs"], r["offered"], r["not"], r["ev_yes"], r["ev_no"], row["board_url"]])
+    cw = csv.writer(open("visa_by_country.csv", "w", newline="", encoding="utf-8"))
+    cw.writerow(["country", "ats", "slug", "company_name", "jobs_offering_sponsorship_in_country", "example_offering", "board_url"])
+    crow = [(c, row, n, e) for row, r in out if r for c, (n, e) in r["byc"].items()]
+    for c, row, n, e in sorted(crow, key=lambda x: (x[0], -x[2], x[1]["slug"])):
+        cw.writerow([c, row["ats"], row["slug"], row["company_name"], n, e, row["board_url"]])
     json.dump({"generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "boardsScanned": tot["boards"], "jobsScanned": tot["jobs"],
                "jobsOffering": tot["offered"], "jobsRulingOut": tot["not"], "boardsOffering": tot["b_off"], "boardsRulingOut": tot["b_not"]},
               open("visa_stats.json", "w"), indent=1)
@@ -130,6 +186,11 @@ if __name__ == "__main__":
                      ("Authorized to work in the US; we support visa transfers only, not new sponsorships", None),
                      ("Visa sponsorship available if needed.", "offered"), ("If you are exceptional, we will sponsor your visa.", "offered"), ("We sponsor H1B, O1, EB1, L1, STEM OPT, and more.", "offered")]:
             assert classify(t)[0] == v, (t, classify(t))
+        assert countries(["London, UK"]) == {"United Kingdom"}, countries(["London, UK"])
+        assert countries(["San Francisco, CA", "Remote"]) == {"United States"}
+        assert countries(["Berlin", "DE"]) == {"Germany"} and countries(["Remote"]) == set() and countries(["Toronto, ON"]) == {"Canada"}
+        assert countries(["Berlin, DE"]) == {"Germany"} and countries(["Bengaluru, IN"]) == {"India"} and countries(["Austin, TX"]) == {"United States"}
+        assert countries(["Cambridge, MA"]) == {"United States"} and countries(["Sydney, Australia"]) == {"Australia"}
         print("selftest ok", classify("Hi. ✅ We can sponsor visas for the UK (not Spain). Bye"))
     else:
         main()
