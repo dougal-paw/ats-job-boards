@@ -26,6 +26,7 @@ Refreshed every Monday by a GitHub Action from a daily snapshot. See `stats.json
 | `scripts/salaries.py` | Builds the salary files from the same snapshot |
 | `visa_sponsorship.csv` / `visa_stats.json` | Companies whose job posts say they offer, or rule out, visa sponsorship (see below) |
 | `visa_by_country.csv` | The same offers broken down by country (see below) |
+| | Readable version, by country: [companies-that-sponsor-visas](https://github.com/dougal-paw/companies-that-sponsor-visas) (README rebuilt weekly) |
 | `scripts/visa.py` | Weekly scan of job descriptions for sponsorship statements |
 
 ### `boards.csv` columns
