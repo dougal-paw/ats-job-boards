@@ -79,6 +79,9 @@ COUNTRIES = [(n, re.compile(p, I)) for n, p in COUNTRIES]
 ISO = {"US": "United States", "GB": "United Kingdom", "UK": "United Kingdom", "CA": "Canada", "DE": "Germany", "NL": "Netherlands",
        "IE": "Ireland", "FR": "France", "ES": "Spain", "CH": "Switzerland", "SE": "Sweden", "DK": "Denmark", "PT": "Portugal",
        "PL": "Poland", "AU": "Australia", "NZ": "New Zealand", "SG": "Singapore", "AE": "United Arab Emirates", "JP": "Japan", "IN": "India"}
+# "candidates from Australia", "citizens of India": nationality, not where the job is
+ORIGIN = re.compile(r"\b(?:candidates?|applicants?|citizens?|nationals?|people|talent|residents?)\s+(?:from|of)\s+[A-Z][\w ,.&-]*?(?:\s+(?:or|and)\s+[A-Z][\w.&-]*(?:\s+[A-Z][\w.&-]*)*)?(?=[.;:,)!?]|$)")
+
 def countries(locs, states=True):
     out = set()
     for l in locs:
@@ -126,7 +129,7 @@ def fetch(row):
         res[v] += 1
         if v: ev[v][s] += 1
         if v == "offered":
-            said = countries([s], states=False)  # "we can sponsor visas to Germany" limits the offer
+            said = countries([ORIGIN.sub(" ", s)], states=False)  # "we can sponsor visas to Germany" limits the offer
             cs = said or countries(locs)
             if not said and len(cs) > 3: cs = set()  # multi-country remote post with no country named: ambiguous
             for c in cs:
@@ -186,6 +189,8 @@ if __name__ == "__main__":
                      ("Authorized to work in the US; we support visa transfers only, not new sponsorships", None),
                      ("Visa sponsorship available if needed.", "offered"), ("If you are exceptional, we will sponsor your visa.", "offered"), ("We sponsor H1B, O1, EB1, L1, STEM OPT, and more.", "offered")]:
             assert classify(t)[0] == v, (t, classify(t))
+        assert countries([ORIGIN.sub(" ", "We sponsor visas for candidates from Australia or New Zealand.")], states=False) == set()
+        assert countries([ORIGIN.sub(" ", "We can sponsor visas to Germany for candidates from India.")], states=False) == {"Germany"}
         assert countries(["London, UK"]) == {"United Kingdom"}, countries(["London, UK"])
         assert countries(["San Francisco, CA", "Remote"]) == {"United States"}
         assert countries(["Berlin", "DE"]) == {"Germany"} and countries(["Remote"]) == set() and countries(["Toronto, ON"]) == {"Canada"}
